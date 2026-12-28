@@ -1556,7 +1556,7 @@ const BUSINESS = {
   email: "hello@example.com",
   // Form service URL. Formspree: "https://formspree.io/f/yourID"
   // FormSubmit: "https://formsubmit.co/ajax/you@yourdomain.com"
-  formEndpoint: "https://formspree.io/f/mvkrlowe",
+  formEndpoint: "",
   instagram: "https://www.instagram.com/", // your profile link, or "" to hide
   facebook: "https://www.facebook.com/",   // your page link, or "" to hide
 };
@@ -2140,6 +2140,24 @@ document.addEventListener("keydown", (e) => {
 window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => { if (e.matches) closeMobileNav(); });
 
 onScroll();
+</script>
+<script>
+/* DEMO COPY ONLY - never include in the file you sell. Nothing is sent. */
+BUSINESS.formEndpoint = "demo:";
+const realFetch = window.fetch.bind(window);
+window.fetch = (url, o) => url === "demo:" ? Promise.resolve(new Response('{"ok":true}')) : realFetch(url, o);
+window.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-direct]")) return;
+  e.preventDefault();
+  setTimeout(() => {
+    const note = document.getElementById("directNote");
+    if (note.textContent.startsWith("Your app")) note.textContent = "Demo only: on a real site your app opens with these details.";
+  });
+}, true);
+const done = document.querySelector("#bkSuccess, #success");
+const p = document.createElement("p");
+p.innerHTML = "<strong>Demo only: nothing was actually sent.</strong>";
+done.appendChild(p);
 </script>
 </body>
 </html>
